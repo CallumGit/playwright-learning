@@ -13,7 +13,7 @@ module.exports = defineConfig({
     reporter: [['list'], ['html', { open: 'never' }]],
 
     use: {
-        baseUrl: 'https://jsonplaceholder.typicode.com',
+        baseURL: 'https://jsonplaceholder.typicode.com',
         trace: 'on-first-retry',  // record a trace when a test retries
     },
 
@@ -21,10 +21,16 @@ module.exports = defineConfig({
         {
             name: 'api',
             testDir: './tests/api',
+            use: {
+                baseURL: 'https://jsonplaceholder.typicode.com',
+            },
         },
         {
             name: 'ui',
             testDir: './tests/ui',
+            use: {
+                baseURL: 'https://www.saucedemo.com'
             },
+        }
     ],
 });

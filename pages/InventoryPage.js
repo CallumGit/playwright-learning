@@ -1,8 +1,9 @@
 const { expect } = require('@playwright/test');
+const { BasePage } = require('./BasePage');
 
-class InventoryPage {
+class InventoryPage extends BasePage {
     constructor(page) {
-        this.page = page;
+        super(page);
         this.title = page.getByText('Products');
         this.cartBadge = page.locator('.shopping_cart_badge');
     }

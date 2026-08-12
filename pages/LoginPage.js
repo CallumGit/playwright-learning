@@ -1,17 +1,13 @@
 const { expect } = require('@playwright/test');
+const { BasePage } = require('./BasePage');
 
-
-class LoginPage {
+class LoginPage extends BasePage {
     constructor(page) {
-        this.page = page;
+        super(page); // ← calls BasePage's constructor (sets this.page)
         this.usernameInput = page.getByPlaceholder('Username');
         this.passwordInput = page.getByPlaceholder('Password');
         this.loginButton = page.getByRole('button', { name: 'Login' });
         this.errorMessage = page.locator('[data-test="error"]');
-    }
-
-    async goto() {
-        await this.page.goto('/');
     }
 
     async login(username, password) {

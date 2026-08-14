@@ -6,7 +6,7 @@ class CheckoutPage extends BasePage {
         super(page);
         this.firstNameInput = page.getByPlaceholder('First Name');
         this.lastNameInput = page.getByPlaceholder('Last Name');
-        this.postalCodeInput = page.getByPlaceholder('ZIP/Postal Code');
+        this.postalCodeInput = page.getByPlaceholder('Zip/Postal Code');
         this.continueButton = page.getByRole('button', { name: 'Continue' });
         this.overviewTitle = page.getByText('Checkout: Overview');
     }
